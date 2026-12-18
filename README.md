@@ -1,6 +1,6 @@
-# SOUND - Processador ICMC
+# SOUND - ICMC Processor
 
-> Adicionado comando *SOUND*, que corresponde ao número 52 (110001) no processador.
+> Added the *SOUND* instruction, corresponding to opcode 52 (`110001`) on the processor.
 
 ```assembly
 SOUND RX, RX, RZ
@@ -8,64 +8,62 @@ SOUND RX, RX, RZ
 ```
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Waveforms.svg/600px-Waveforms.svg.png" alt="wave_forms" width="230" align="right"/>
 
--   **RX**: frequência da onda em *dHz* (*10 dHz = 1 Hz*)
--   **RY**: duração em _ms_
--   **RZ**: tipo de onda
+-   **RX**: wave frequency in *dHz* (*10 dHz = 1 Hz*)
+-   **RY**: duration in _ms_
+-   **RZ**: waveform type
     -   0: sineWave
     -   1: squareWave
     -   2: triangleWave
     -   3: sawtoothWave
 
-
-
-## Como rodar
-###  Usando os arquivos do repositório
-1. Clone esse repositório para seu computador
+## How to Run
+### Using Repository Binaries
+1. Clone this repository to your computer:
 ```bash
 git clone https://github.com/totoi690/sound-cpu-icmc
 ```
-2. Entre na pasta ```files``` e rode o ```montador``` e depois o ```simulador```
+2. Enter the `files` folder and run `montador` followed by `simulador`:
 ```bash
 cd ./files
-./montador nome_arquivo.asm
-./simulador nome_arquivo.mif charmap.mif
+./montador filename.asm
+./simulador filename.mif charmap.mif
 ```
 
-### Compilando a partir do código-fonte
-1. Clone esse repositório para seu computador
+### Building from Source
+1. Clone this repository to your computer:
 ```bash
 git clone https://github.com/totoi690/sound-cpu-icmc
 ```
-2. Entre na pasta ```montador``` e gere o arquivo final através do comando
+2. Enter the `montador` folder and build the assembler:
 ```bash
 cd ./montador
 make all
 ```
-2. Entre na pasta ```simulador``` e gere o arquivo final através do comando
+3. Enter the `simulador` folder and build the simulator:
 ```bash
 cd ./simulador
 sh compila.sh
 ```
 
-- ***OBS***: Dentro da pasta ```files``` existe um jogo de teste que deve fazer um som assim que a tecla ENTER for pressionada.
+- ***Note***: Inside the `files` folder there is a test game that plays a sound as soon as the ENTER key is pressed.
 
-## Requisitos para compilação
-- Compiladores GCC e G++
-- Bibliotecas
+## Build Requirements
+- GCC and G++ compilers
+- Libraries:
 	- GTK2
 	- SDL2
 
-## Implementações
-### Montador
-- Inserção do código "110001" (*SOUND*) no ```montador.c```.
+## Implementations
+### Assembler (`montador`)
+- Added opcode `"110001"` (*SOUND*) in `montador.c`.
 
-### Simulador
-- Adição da biblioteca SDL2 para implementação do som
-	- Adionada a flag ```-lSDL2``` no ```compila.sh``` para inclusão da biblioteca
-	- Gerador de funções sonoras no arquivo ```Sound.cpp```
-	- Programação das funções sonoras seno, quadrada, triangular e dente-de-serra
-- Modificação da classe ```Model``` e de seu método ```processador``` para aceitarem o novo código *SOUND*.
+### Simulator (`simulador`)
+- Added the SDL2 library for sound playback:
+	- Added the `-lSDL2` flag to `compila.sh`
+	- Sound wave generator in `Sound.cpp`
+	- Implemented sine, square, triangle, and sawtooth wave functions
+- Modified the `Model` class and its `processador` method to support the new *SOUND* opcode.
 
-## Participantes
+## Contributors
 - [Heitor Tanoue](https://github.com/totoi690)
 - [Beatriz Cardoso](https://github.com/trizcard)
